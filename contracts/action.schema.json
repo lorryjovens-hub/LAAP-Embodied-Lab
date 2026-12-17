@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Simulation Action v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action_id",
+    "owner",
+    "body_id",
+    "capability_digest",
+    "epoch",
+    "target",
+    "expires_at",
+    "policy"
+  ],
+  "properties": {
+    "action_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "body_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capability_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "target": {
+      "type": "number"
+    },
+    "expires_at": {
+      "type": "number",
+      "description": "Coordinator monotonic clock domain, never a wire timestamp"
+    },
+    "policy": {
+      "const": "simulation-v2"
+    }
+  }
+}
